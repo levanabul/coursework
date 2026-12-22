@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ცოდნის ტესტი</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">ცოდნის<b> ტესტი</b></a>
+  <nav>
+    <button id="navStart">ტესტი</button>
+    <button id="navAdd">კითხვის დამატება</button>
+    <button id="navResults">შედეგები</button>
+  </nav>
+</header>
+
+<main>
+
+  <section id="startView" class="view">
+    <div class="card narrow">
+      <h1>დაიწყე ტესტი</h1>
+      <p class="hint">კითხვები და პასუხების თანმიმდევრობა ყოველ ჯერზე შემთხვევითად შეირჩევა. დროის ლიმიტი: 1 წუთი ერთ კითხვაზე.</p>
+      <form id="startForm">
+        <label class="field">სახელი და გვარი
+          <input id="nameInput" required>
+        </label>
+        <label class="field">თემა
+          <select id="topicSelect"></select>
+        </label>
+        <label class="field">კითხვების რაოდენობა
+          <select id="countSelect">
+            <option value="5">5 კითხვა</option>
+            <option value="10">10 კითხვა</option>
+            <option value="15">15 კითხვა</option>
+          </select>
+        </label>
+        <button class="main" type="submit">დაწყება</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="questionView" class="view">
+    <div class="topbar">
+      <div><span id="topicTag" class="tag"></span> <span id="countText" class="count"></span></div>
+      <div class="timer">დარჩენილი დრო: <b id="timerText"></b></div>
+    </div>
+    <progress id="progress" value="0" max="1" aria-label="ტესტის პროგრესი"></progress>
+    <div class="card">
+      <h2 id="questionText"></h2>
+      <div id="options" class="options"></div>
+      <div class="actions">
+        <button id="prevButton" class="ghost">წინა</button>
+        <button id="nextButton" class="main">შემდეგი</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="confirmView" class="view">
+    <div class="card narrow center">
+      <h1>ტესტის დასრულება</h1>
+      <p id="confirmText"></p>
+      <p class="hint">დასრულების შემდეგ პასუხების შეცვლა აღარ იქნება შესაძლებელი.</p>
+      <button id="backButton" class="ghost">უკან დაბრუნება</button>
+      <button id="finishButton" class="main">დასრულება</button>
+    </div>
+  </section>
+
+  <section id="resultView" class="view">
+    <div id="resultCard" class="card result">
+      <div id="ringText" class="score"></div>
+      <div>
+        <h1 id="resultName"></h1>
+        <p id="resultScore"></p>
+        <p class="grade">შეფასება: <b id="resultGrade"></b></p>
+        <button id="againButton" class="main">ახალი ტესტი</button>
+      </div>
+    </div>
+    <h2 class="sub">პასუხების განხილვა</h2>
+    <div id="review"></div>
+  </section>
+
+  <section id="addView" class="view">
+    <div class="card narrow">
+      <h1>ახალი კითხვა</h1>
+      <p id="addMessage" class="message" hidden></p>
+      <form id="addForm">
+        <label class="field">კითხვა
+          <textarea id="newText" rows="3" required></textarea>
+        </label>
+        <label class="field">არსებული თემა
+          <select id="addTopicSelect"></select>
+        </label>
+        <label class="field">ან ახალი თემა
+          <input id="newTopic" placeholder="თუ ცარიელია, ზემოთ არჩეული გამოიყენება">
+        </label>
+        <p class="hint">აირჩიე წრე სწორი პასუხის გასწვრივ:</p>
+        <div class="optrow"><input type="radio" name="correct" value="0" checked><input id="newOption0" placeholder="პასუხი A" required></div>
+        <div class="optrow"><input type="radio" name="correct" value="1"><input id="newOption1" placeholder="პასუხი B" required></div>
+        <div class="optrow"><input type="radio" name="correct" value="2"><input id="newOption2" placeholder="პასუხი C" required></div>
+        <div class="optrow"><input type="radio" name="correct" value="3"><input id="newOption3" placeholder="პასუხი D" required></div>
+        <button class="main" type="submit">შენახვა</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="resultsView" class="view">
+    <div class="card">
+      <h1>შენახული შედეგები</h1>
+      <table>
+        <thead>
+          <tr><th>სახელი</th><th>თემა</th><th>ქულა</th><th>პროცენტი</th><th>შეფასება</th><th>თარიღი</th></tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+      <p class="hint">შედეგები ინახება ამ ბრაუზერში.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
